@@ -56,9 +56,10 @@ export function Hero({ track, ticker }: { track: TrackPoint[]; ticker: string[] 
   const progress = useRef(0);
   useEffect(() => {
     if (!moving) return;
-    let last = performance.now();
+    // Set by the first frame: its timestamp can be earlier than performance.now().
+    let last: number | null = null;
     let frame = requestAnimationFrame(function step(now) {
-      progress.current = (progress.current + (now - last) / LAP_MS) % 1;
+      progress.current = (progress.current + (now - (last ?? now)) / LAP_MS) % 1;
       last = now;
       const [, , km, ele] = track[Math.floor(progress.current * track.length)];
       const dot = runner.current;
