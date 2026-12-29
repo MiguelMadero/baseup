@@ -1,0 +1,12 @@
+BaseUp · Paleta de color
+
+HEX y RGB son exactos. CMYK convertido con perfil FOGRA39 (papel estucado): pidan prueba de color a la imprenta antes de un tiraje.
+
+Travertino   #E9E2D6   RGB 233 226 214   CMYK 11 11 18 0   — Fondo base
+Grafito      #2B2A27   RGB 43 42 39   CMYK 70 67 66 86   — Texto y fondo oscuro
+Liquen       #B7B26A   RGB 183 178 106   CMYK 35 22 69 3   — Acento: botones, rutas, lo que invita a actuar
+Roble        #5A4636   RGB 90 70 54   CMYK 59 67 80 49   — Detalle: etiquetas, iconos de nivel
+Tarjeta      #F2EDE3   RGB 242 237 227   CMYK 7 7 13 0   — Superficies y tarjetas sobre travertino
+Arena        #D6CDBB   RGB 214 205 187   CMYK 20 18 29 0   — Rellenos y gráficas
+Gris cálido  #6E665C   RGB 110 102 92   CMYK 56 51 58 29   — Texto secundario
+Gris claro   #A9A296   RGB 169 162 150   CMYK 36 31 38 8   — Líneas y datos de apoyo

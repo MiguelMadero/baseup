@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/* Tokens documented in DESIGN.md. */
+@theme {
+  --color-*: initial;
+  --color-travertino: #e9e2d6;
+  --color-tarjeta: #f2ede3;
+  --color-grafito: #2b2a27;
+  --color-liquen: #b7b26a;
+  --color-roble: #5a4636;
+  --color-arena: #d6cdbb;
+  --color-gris: #6e665c;
+  --color-linea: #a9a296;
+  --color-grafito-linea: #4a4842;
+  --color-grafito-reticula: #3a3934;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-label: var(--font-space-grotesk), system-ui, sans-serif;
+
+  --radius-card: 16px;
+  --radius-tag: 8px;
+
+  --ease-salida: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-travertino);
+    color: var(--color-grafito);
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    text-wrap: balance;
+  }
+}
+
+@utility etiqueta {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+@utility titulo-hero {
+  font-size: clamp(54px, 9.2vw, 132px);
+  line-height: 0.94;
+  letter-spacing: -0.037em;
+}
+@utility titulo {
+  font-size: clamp(40px, 4.8vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+@utility titulo-tarjeta {
+  font-size: clamp(22px, 2.5vw, 36px);
+  line-height: 1.08;
+  letter-spacing: -0.033em;
+}
+@utility dato {
+  font-weight: 500;
+  font-size: clamp(22px, 2.1vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+@utility margen {
+  padding-inline: clamp(22px, 4.45vw, 64px);
+}
+@utility seccion {
+  padding-block: clamp(72px, 8.4vw, 120px);
+}
+
+/* Motion. Everything rests in its final state, so no-motion needs no overrides. */
+@media (prefers-reduced-motion: no-preference) {
+  .linea-sube {
+    animation: linea-sube 0.9s var(--ease-salida) both;
+  }
+  .aparece {
+    animation: aparece 0.8s var(--ease-salida) both;
+  }
+  .recorre {
+    animation: recorre 1.8s var(--ease-salida) 0.3s both;
+  }
+  .traza {
+    stroke-dasharray: 1;
+    animation: traza 2.6s cubic-bezier(0.5, 0, 0.2, 1) 0.2s both;
+  }
+  .cinta {
+    animation: cinta 40s linear infinite;
+  }
+  [data-paused="true"] .cinta {
+    animation-play-state: paused;
+  }
+
+  @supports (animation-timeline: view()) {
+    .al-entrar {
+      animation: aparece linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .traza-al-entrar {
+      stroke-dasharray: 1;
+      animation: traza linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes linea-sube {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@keyframes recorre {
+  from {
+    clip-path: inset(-20px 100% -20px 0);
+  }
+  to {
+    clip-path: inset(-20px 0 -20px 0);
+  }
+}
+@keyframes traza {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes cinta {
+  to {
+    transform: translateX(-50%);
+  }
+}
